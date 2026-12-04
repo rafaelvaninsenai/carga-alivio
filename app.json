@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Carga e Alívio",
+    "slug": "carga-alivio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#f4f6fa"
+    },
+    "android": {
+      "package": "com.rafaelvanin.cargaalivio",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#f4f6fa"
+      }
+    },
+    "plugins": [
+      "@react-native-async-storage/async-storage"
+    ]
+  }
+}
