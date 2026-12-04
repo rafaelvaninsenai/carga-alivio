@@ -24,6 +24,9 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
+      - name: Install dependencies and generate lockfile
+        run: npm install
+
       - name: Build Android APK
         run: npx --yes eas-cli@latest build --platform android --profile preview --non-interactive
         env:
