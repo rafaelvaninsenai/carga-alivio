@@ -2,6 +2,7 @@
   "expo": {
     "name": "Carga e Alívio",
     "slug": "carga-alivio",
+    "owner": "rafaelvaninsenai",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
