@@ -15,9 +15,6 @@
       "adaptiveIcon": {
         "backgroundColor": "#f4f6fa"
       }
-    },
-    "plugins": [
-      "@react-native-async-storage/async-storage"
-    ]
+    }
   }
 }
