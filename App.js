@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const HISTORY_KEY = "@carga_alivio_history_v2";
+const HISTORY_KEY = "@carga_alivio_history";
 const COLORS = {
   navy: "#10243A",
   navy2: "#183650",
@@ -139,7 +139,17 @@ export default function App() {
       .then((stored) => {
         if (!active || !stored) return;
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) setHistory(parsed);
+        if (Array.isArray(parsed)) {
+          const migrated = parsed.map((item, index) => ({
+            ...item,
+            id: item.id || `legacy-${index}-${String(item.date || "registro").replace(/[^0-9]/g, "")}`,
+            cycles: item.cycles || 10,
+          }));
+          setHistory(migrated);
+          if (migrated.some((item, index) => item.id !== parsed[index]?.id)) {
+            AsyncStorage.setItem(HISTORY_KEY, JSON.stringify(migrated)).catch(() => {});
+          }
+        }
       })
       .catch(() => {});
     return () => {
@@ -463,7 +473,7 @@ export default function App() {
               <Text style={styles.fieldLabel}>Quantidade de ciclos</Text>
               <View style={styles.segmentRow}>
                 {[5, 10, 15, 20].map((count) => (
-                  <TouchableOpacity key={count} disabled={loadTimes.length > 0 || unloadTimes.length > 0} onPress={() => setCycleTarget(count)} style={[styles.cycleOption, cycleTarget === count && styles.cycleOptionActive]}>
+                  <TouchableOpacity key={count} disabled={!!phase} onPress={() => setCycleTarget(count)} style={[styles.cycleOption, cycleTarget === count && styles.cycleOptionActive]}>
                     <Text style={[styles.cycleOptionText, cycleTarget === count && styles.cycleOptionTextActive]}>{count}</Text>
                   </TouchableOpacity>
                 ))}
