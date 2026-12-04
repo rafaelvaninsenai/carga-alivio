@@ -3,7 +3,7 @@
     "name": "Carga e Alívio",
     "slug": "carga-alivio",
     "owner": "rafaelvaninsenai",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "splash": {
@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "com.rafaelvanin.cargaalivio",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#f4f6fa"
       }
